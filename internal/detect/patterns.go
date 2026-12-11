@@ -18,6 +18,9 @@ var (
 	pythonTrigger   = regexp.MustCompile(`^Traceback \(most recent call last\):`)
 	pythonException = regexp.MustCompile(`^[A-Za-z_][\w.]*(Error|Exception|Warning)?:`)
 
+	nodeTrigger = regexp.MustCompile(`^(Error(:|$)|[A-Za-z]+Error: )`)
+	nodeFrame   = regexp.MustCompile(`^[ \t]+at[ \t]+\S`)
+
 	genericFatalTrigger = regexp.MustCompile(`\b(FATAL|CRITICAL)\b|^(Unhandled )?\w*(Exception|Error):`)
 
 	// newRecord marks the start of a fresh log record, which is the natural
@@ -34,7 +37,7 @@ var (
 // StackShaped reports whether a kind's block is a stack whose lines should be
 // reassembled if the source interleaved unrelated output into it.
 func StackShaped(kind string) bool {
-	return kind == KindGoPanic || kind == KindPythonTraceback
+	return kind == KindGoPanic || kind == KindPythonTraceback || kind == KindNodeTraceback
 }
 
 // IsBlockContinuation reports whether a line belongs to an already-opened block
@@ -59,6 +62,8 @@ func IsBlockContinuation(kind, line string) bool {
 		default:
 			return false
 		}
+	case KindNodeTraceback:
+		return nodeFrame.MatchString(line)
 	case KindPythonTraceback:
 		return startsWithSpace(line) || pythonException.MatchString(line) || pythonTrigger.MatchString(line)
 	default:
@@ -74,6 +79,8 @@ func TriggerKind(line string) (string, bool) {
 		return KindGoPanic, true
 	case pythonTrigger.MatchString(line):
 		return KindPythonTraceback, true
+	case nodeTrigger.MatchString(line):
+		return KindNodeTraceback, true
 	case genericFatalTrigger.MatchString(line):
 		return KindGenericFatal, true
 	default:
