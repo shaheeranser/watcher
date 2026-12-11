@@ -62,6 +62,7 @@ func TestGoldenBlocks(t *testing.T) {
 	}{
 		{"go_panic", KindGoPanic},
 		{"python_traceback", KindPythonTraceback},
+		{"node_traceback", KindNodeTraceback},
 		{"generic_fatal", KindGenericFatal},
 	}
 

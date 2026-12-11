@@ -16,7 +16,7 @@ This milestone establishes the interfaces (`Source`, `Detector`, `Backend`,
 **In scope**
 
 - stdin and single-file-tail sources.
-- Detection of Go panics, Python tracebacks, and generic fatal/exception lines.
+- Detection of Go panics, Python tracebacks, Node.js error stacks, and generic fatal/exception lines.
 - Fingerprinting (normalize + hash) with per-fingerprint count, first-seen,
   last-seen tracking for the process lifetime.
 - Bounded context-window curation and multi-line block reassembly.
@@ -91,7 +91,7 @@ Requirement IDs use the form `CORE-<AREA>-<n>` and are referenced from
 - **CORE-DET-7** — Detection patterns and block-assembly rules SHALL be defined
   in one place and covered by table-driven tests with golden log fixtures.
 - **CORE-DET-8** — THE SYSTEM SHALL tag each event with the detector kind that
-  produced it (e.g. `go-panic`, `python-traceback`, `generic-fatal`).
+  produced it (e.g. `go-panic`, `python-traceback`, `node-traceback`, `generic-fatal`).
 
 ### 4.3 Fingerprinting
 
