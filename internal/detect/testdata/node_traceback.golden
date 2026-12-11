@@ -1,0 +1,3 @@
+TypeError: missing value
+    at readValue (/app/reader.js:8:11)
+    at /app/main.js:12:3

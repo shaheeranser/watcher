@@ -15,6 +15,7 @@ import (
 const (
 	KindGoPanic         = "go-panic"
 	KindPythonTraceback = "python-traceback"
+	KindNodeTraceback   = "node-traceback"
 	KindGenericFatal    = "generic-fatal"
 )
 

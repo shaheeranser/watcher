@@ -84,7 +84,7 @@ type Source interface {
 ```go
 // internal/detect
 type Event struct {
-    Kind      string    // "go-panic" | "python-traceback" | "generic-fatal"
+    Kind      string    // "go-panic" | "python-traceback" | "node-traceback" | "generic-fatal"
     Trigger   Line      // the line that matched
     Block     []Line    // the assembled multi-line block, verbatim
     Tail      []Line    // up to M lines following the block

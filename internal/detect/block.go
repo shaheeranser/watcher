@@ -225,6 +225,11 @@ func (c *collector) verdict(raw string) verdict {
 	switch c.event.Kind {
 	case KindGoPanic:
 		return c.verdictGoPanic(raw)
+	case KindNodeTraceback:
+		if nodeFrame.MatchString(raw) {
+			return vAccept
+		}
+		return vReject
 	case KindPythonTraceback:
 		return verdictPython(raw)
 	default:

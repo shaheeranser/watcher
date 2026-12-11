@@ -171,3 +171,21 @@ func TestFitIsNoOpWhenWithinBudget(t *testing.T) {
 		t.Errorf("within budget the excerpt must be untouched: %v %v %v", gotBefore, gotBlock, gotAfter)
 	}
 }
+
+func TestReassembleInterleavedNodeFrames(t *testing.T) {
+	trigger := line("Error: input missing", 0)
+	event := detect.Event{
+		Kind: detect.KindNodeTraceback, Trigger: trigger,
+		Block: []source.Line{trigger, line("    at read (/app/lib.js:8:11)", 1)},
+		Tail:  []source.Line{line("    unrelated worker output", 2), line("    at /app/main.js:12:3", 3)},
+	}
+	got := New(0, 8192, NewRing(8)).Build(event)
+	var lines []string
+	for _, l := range got.Block {
+		lines = append(lines, l.Raw)
+	}
+	want := "Error: input missing\n    at read (/app/lib.js:8:11)\n…\n    at /app/main.js:12:3"
+	if strings.Join(lines, "\n") != want {
+		t.Errorf("reassembled block = %q, want %q", lines, want)
+	}
+}
