@@ -169,6 +169,7 @@ Patterns are compiled once at startup. The trigger regexes:
 |------|---------|----------------|
 | `go-panic` | `^panic:` or `^fatal error:` | include the following `goroutine \d+ \[.*\]:` header and contiguous frames matching `^\t.*\.go:\d+(\s+\+0x[0-9a-f]+)?$`; also capture a trailing `exit status \d+` |
 | `python-traceback` | `^Traceback \(most recent call last\):` | include contiguous lines until (and including) the first `^[A-Za-z_][\w.]*(Error|Exception|Warning)?:` line that is not indented |
+| `node-traceback` | `^Error:`, `^Error$` or `^[A-Za-z]+Error: ` | include indented stack frames matching `^[ \t]+at[ \t]+\S` and skip interleaved non-frame lines |
 | `generic-fatal` | `\b(FATAL|CRITICAL)\b` or `^(Unhandled )?\w*(Exception|Error):` | include following indented continuation lines; stop at the first line that starts a new log record (timestamp/level prefix) |
 
 ### 5.2 Block assembly
